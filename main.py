@@ -16,6 +16,9 @@ def main():
     # write an entry the scorer would mark invalid.
     if not 1 <= len(ENTRY) <= 200:
         raise SystemExit(f"entry is {len(ENTRY)} characters, outside 1-200")
+    # The brief allows exactly one line; refuse to write anything else.
+    if "\n" in ENTRY or ENTRY != ENTRY.strip():
+        raise SystemExit("entry must be a single clean line")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
